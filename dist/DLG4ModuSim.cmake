@@ -16,7 +16,7 @@ include(cmake/DSLGetRepos/DSLGetRepo.cmake)
 #Configure cmake helpers
 #-----------------------------------------------------------------------------#
 # Get the helpers.
-dsl_get_repo( DSLeonard-cmake https://github.com/DSLeonard-coding/DSLeonard-cmake master)
+csp_get_project( DSLeonard-cmake https://github.com/DSLeonard-coding/DSLeonard-cmake master)
 set(DSL_CMAKE_PATH "${DSLeonard-cmake_SOURCE_DIR}/cmake/DSL/")
 
 set(SETUP_FILE "DLG4ModuSim_setup.sh")
@@ -52,25 +52,25 @@ set(OPTIONS -DG4VIS_USE)
 #VOLUMEBUILDERS
 #-----------------------------------------------------------------------------#
 set(VOLUMEBUILDERS_NO_DEMO ON CACHE BOOL "Disable demo executable build" FORCE)
-dsl_add_repo("VolumeBuilders" https://github.com/DSLeonard-coding/VolumeBuilders master)
+csp_add_project("VolumeBuilders" https://github.com/DSLeonard-coding/VolumeBuilders master)
 
 #-----------------------------------------------------------------------------#
 #Include the GeoModules source library config
 #-----------------------------------------------------------------------------#
-dsl_get_repo(DLG4GeoModules https://github.com/DSLeonard-coding/DLG4GeoModules master)
+csp_get_project(DLG4GeoModules https://github.com/DSLeonard-coding/DLG4GeoModules master)
 include("${DLG4GeoModules_SOURCE_DIR}/GeoModulesConfig.cmake")
 
 #-----------------------------------------------------------------------------#
 #DLG4Sim (main)
 #-----------------------------------------------------------------------------#
-#dsl_get_repo( DLG4Sim https://github.com/DSLeonard-coding/DLG4Sim master DIR)
-dsl_add_repo( DLG4Sim file:///home/osboxes/repos/DLG4Sim master DIR)
+#csp_get_project( DLG4Sim https://github.com/DSLeonard-coding/DLG4Sim master DIR)
+csp_add_project( DLG4Sim file:///home/osboxes/repos/DLG4Sim master)
 
 #-----------------------------------------------------------------------------#
 #DLG4CoreSim (Geant simulation setup)
 #-----------------------------------------------------------------------------#
-#dsl_get_repo( DLG4CoreSim https://github.com/DSLeonard-coding/DLG4CoreSim master DIR)
-dsl_add_repo( DLG4CoreSim file:///home/osboxes/repos/DLG4CoreSim_Demo master DIR)
+#csp_get_project( DLG4CoreSim https://github.com/DSLeonard-coding/DLG4CoreSim master DIR)
+csp_add_project( DLG4CoreSim file:///home/osboxes/repos/DLG4CoreSim_CUP master )
 
 #-----------------------------------------------------------------------------#
 # Optional private / local extensions (gitignored)
